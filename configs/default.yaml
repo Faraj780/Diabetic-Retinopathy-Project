@@ -12,21 +12,24 @@ classes:
   - Retinal Haemorrhage
   - Hard Retinal Exudate (Retinal Lipid Deposit)
   - Soft Retinal Exudate (Cotton wool spot)
-  - New Vessels at Disc (NVD)
-  - New Vessels Elsewhere (NVE)
-  - Pre-retinal Haemorrhage
-  - Other Intraretinal Microvascular Abnormalities (IRMA)
-  - Retinal veins beaded (venous beading)
+  - Vascular abnormality (NVD, NVE, IRMA, venous beading)
 
 # CSV label -> class name. Annotators used the generic "Retinal Haemorrhages" for ~5,200 boxes,
-# often in the same images as dot/blot boxes, so all three are merged: dropping the generic boxes
-# would teach the model that real haemorrhages are background. Labels that are neither a class
-# nor mapped here are dropped (Retinal Thickening: 2 boxes, Vitreous Haemorrhage: 1).
+# often in the same images as dot/blot boxes, so all haemorrhage labels are merged: dropping the
+# generic boxes would teach the model that real haemorrhages are background. The four rare
+# vascular lesions (187 boxes together) are one class: as separate classes they scored ~0 AP and
+# halved the mean (see README). Labels that are neither a class nor mapped here are dropped
+# (Retinal Thickening: 2 boxes, Vitreous Haemorrhage: 1).
 label_map:
   Retinal Dot Haemorrhage: Retinal Haemorrhage
   Retinal Blot Haemorrhage: Retinal Haemorrhage
   Retinal Haemorrhages: Retinal Haemorrhage
-  Diabetic retinal venous beading: Retinal veins beaded (venous beading)
+  Pre-retinal Haemorrhage: Retinal Haemorrhage
+  New Vessels at Disc (NVD): Vascular abnormality (NVD, NVE, IRMA, venous beading)
+  New Vessels Elsewhere (NVE): Vascular abnormality (NVD, NVE, IRMA, venous beading)
+  Other Intraretinal Microvascular Abnormalities (IRMA): Vascular abnormality (NVD, NVE, IRMA, venous beading)
+  Retinal veins beaded (venous beading): Vascular abnormality (NVD, NVE, IRMA, venous beading)
+  Diabetic retinal venous beading: Vascular abnormality (NVD, NVE, IRMA, venous beading)
 
 # Whole-image labels that give the DR grade. Only used to balance the split.
 grade_labels:
